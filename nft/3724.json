@@ -1,0 +1,15 @@
+{
+  "name": "Yellow Agent #3724",
+  "description": "Yellow Agents is a collection of 5,000 AI-agent NFTs on BNB Chain, mintable only by wallets holding a SPACE ID .ai Agent ID.",
+  "image": "https://yellowagent.loc.cc/nft/images/3724.png",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Builder"
+    },
+    {
+      "trait_type": "Airdrop Multiplier",
+      "value": 1.2
+    }
+  ]
+}
