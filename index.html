@@ -162,6 +162,11 @@ button{font-family:inherit;touch-action:manipulation}
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);border:1px solid #3A3A41;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;min-height:50px}
 .btn-ghost:active{transform:scale(.97)}
 .copy-ok{font-weight:700;font-size:14px;color:var(--yellow2)}
+.community-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.community-row .community-label{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.community-row a{display:inline-flex;align-items:center;gap:7px;padding:11px 17px;border:1px solid var(--gold-border);border-radius:999px;background:var(--gold-tint);color:var(--yellow2);font-weight:700;font-size:14.5px;text-decoration:none;min-height:46px}
+.community-row a:hover{border-color:var(--yellow);color:#fff}
+.community-row a.waitlist{background:linear-gradient(145deg,var(--yellow2),var(--yellow));color:#111;border-color:transparent}
 .free-banner{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;background:var(--gold-tint);border:1px solid var(--gold-border);color:var(--yellow2);font-weight:700;padding:9px 15px;border-radius:999px;font-size:14px;line-height:1.35}
 .free-banner small{font-weight:600;opacity:.85}
 /* NFT fan */
@@ -348,6 +353,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
       <a class="btn-ghost" href="#mint" data-i18n="nav_mint2">Cara Mint</a>
       <span class="copy-ok" id="heroCopyOk" role="status"></span>
     </div>
+    <div class="community-row">
+      <span class="community-label" data-i18n="community_join">Gabung komunitas</span>
+      <a href="https://x.com/yellowagentbsc" target="_blank" rel="noopener noreferrer" aria-label="X @yellowagentbsc">𝕏 @yellowagentbsc</a>
+      <a href="https://t.me/yellowagents" target="_blank" rel="noopener noreferrer" aria-label="Telegram @yellowagents">✈ Telegram</a>
+      <a class="waitlist" href="https://forms.gle/z1Y9JvuYq9qwGQv29" target="_blank" rel="noopener noreferrer"><span data-i18n="waitlist_label">Daftar Waitlist</span> ↗</a>
+    </div>
     <div><span class="free-banner">◆ <span data-i18n="free_banner">500 NFT gratis pertama</span> <small data-i18n="free_banner_sub">— 1 gratis untuk 500 wallet pertama; mint berbayar pertama 0.001 BNB, berikutnya 0.002 BNB</small></span></div>
   </div>
   <div class="fan" aria-hidden="true">
@@ -526,12 +537,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
   <div>
     <div style="font-weight:800;margin-bottom:10px" data-i18n="community">Komunitas & Tautan</div>
     <div class="socials">
-      <a href="#" aria-label="X / Twitter">𝕏 — X / Twitter</a>
-      <a href="#" aria-label="Telegram">✈ Telegram</a>
-      <a href="#" aria-label="Discord">Discord</a>
+      <a href="https://x.com/yellowagentbsc" target="_blank" rel="noopener noreferrer" aria-label="X @yellowagentbsc">𝕏 @yellowagentbsc</a>
+      <a href="https://t.me/yellowagents" target="_blank" rel="noopener noreferrer" aria-label="Telegram @yellowagents">✈ Telegram</a>
+      <a href="https://forms.gle/z1Y9JvuYq9qwGQv29" target="_blank" rel="noopener noreferrer"><span data-i18n="waitlist_label">Daftar Waitlist</span> ↗</a>
       <a href="#" id="footerBsc">BscScan ↗</a>
     </div>
-    <p class="note" data-i18n="footer_note">Link X, Telegram, dan Discord adalah placeholder — ganti dengan link resmi proyek sebelum launching.</p>
+    <p class="note" data-i18n="footer_note">Pengumuman resmi hanya dari X @yellowagentbsc, Telegram @yellowagents, dan website ini. Admin tidak pernah meminta seed phrase atau private key.</p>
   </div>
 </div></footer>
 
@@ -598,7 +609,7 @@ var CLASSES = [
 var I18N = {
 id:{
   nav_mint:"Cara Mint",nav_mint2:"Cara Mint",nav_agents:"Agent",nav_roadmap:"Roadmap",nav_airdrop:"Airdrop",nav_faq:"FAQ",
-  badge:"Khusus Binance Agentic Wallet",hero_kw:"Mint NFT BNB Chain lewat AI Agent",hero_a:"Manusia lihat.",hero_b:"Agent yang mint.",hero_cta_copy:"Salin prompt untuk AI kamu",
+  badge:"Khusus Binance Agentic Wallet",hero_kw:"Mint NFT BNB Chain lewat AI Agent",hero_a:"Manusia lihat.",hero_b:"Agent yang mint.",hero_cta_copy:"Salin prompt untuk AI kamu",community_join:"Gabung komunitas",waitlist_label:"Daftar Waitlist",
   hero_desc:"5.000 agen AI bertema BNB. Tidak ada tombol connect wallet — cuma AI agent kamu yang bisa mint, langsung dari Binance Agentic Wallet. 500 wallet pertama mendapat 1 mint gratis. Mint berbayar pertama 0.001 BNB, berikutnya 0.002 BNB.",
   stat_price_label:"Harga",stat_supply_label:"Supply",stat_max_label:"Maks / wallet",free_banner:"500 NFT gratis pertama",free_banner_sub:"— 1 gratis untuk 500 wallet pertama; mint berbayar pertama 0.001 BNB, berikutnya 0.002 BNB",free_label:"Gratis tersisa",free_note:"1 mint gratis untuk 500 wallet pertama (hanya gas). Mint berbayar pertama per wallet 0.001 BNB, mint berbayar berikutnya 0.002 BNB per NFT.",
   counter_label:"Sudah di-mint",status_soon:"Segera dibuka",status_live:"Mint Live",remaining_label:"Sisa",collected_label:"Total terkumpul",price_label2:"Harga mint berbayar",royalty_label:"Royalti",chain_label:"Jaringan",
@@ -644,11 +655,11 @@ id:{
   q6:"Apakah ada batas mint per wallet?",a6:"Ada, tapi hanya di awal. Selama Fase 1 — Fair Launch (7 hari pertama setelah mint dibuka) — maksimal 10 NFT per wallet. Mulai hari ke-8, Fase 2 — Open Mint berlaku: batas per wallet dicabut dan siapa pun boleh mint sebanyak yang diinginkan sampai supply habis. Harga sama di kedua fase: mint berbayar pertama per wallet 0.001 BNB, berikutnya 0.002 BNB per NFT. Fase 1 tidak punya kuota supply tersendiri, jadi jika seluruh 5.000 NFT habis selama Fase 1, mint dinyatakan SOLD OUT dan Fase 2 tidak pernah terjadi.",
   q7:"Berapa royalti penjualan sekundernya?",a7:"5% (ERC-2981), dibayarkan ke pemilik proyek pada penjualan sekunder di marketplace yang mendukungnya.",
   footer_desc:"Koleksi 5.000 NFT AI agent di BNB Chain. Mint hanya lewat Binance Agentic Wallet, royalti penjualan sekunder 5% (ERC-2981), airdrop 20% token YELLOW untuk pemegang NFT.",
-  footer_contract:"Kontrak",community:"Komunitas & Tautan",footer_note:"Link X, Telegram, dan Discord adalah placeholder — ganti dengan link resmi proyek sebelum launching."
+  footer_contract:"Kontrak",community:"Komunitas & Tautan",footer_note:"Pengumuman resmi hanya dari X @yellowagentbsc, Telegram @yellowagents, dan website ini. Admin tidak pernah meminta seed phrase atau private key."
 },
 en:{
   nav_mint:"How to Mint",nav_mint2:"How to Mint",nav_agents:"Agents",nav_roadmap:"Roadmap",nav_airdrop:"Airdrop",nav_faq:"FAQ",
-  badge:"Binance Agentic Wallet only",hero_kw:"Mint BNB Chain NFTs via AI Agent",hero_a:"Humans watch.",hero_b:"Agents mint.",hero_cta_copy:"Copy prompt for your AI",
+  badge:"Binance Agentic Wallet only",hero_kw:"Mint BNB Chain NFTs via AI Agent",hero_a:"Humans watch.",hero_b:"Agents mint.",hero_cta_copy:"Copy prompt for your AI",community_join:"Join the community",waitlist_label:"Join the Waitlist",
   hero_desc:"5,000 BNB-themed AI agents. No connect wallet button — only your AI agent can mint, directly from the Binance Agentic Wallet. The first 500 wallets each get 1 free mint. First paid mint 0.001 BNB, then 0.002 BNB.",
   stat_price_label:"Price",stat_supply_label:"Supply",stat_max_label:"Max / wallet",free_banner:"First 500 NFTs free",free_banner_sub:"— 1 free mint for the first 500 wallets; first paid mint 0.001 BNB, then 0.002 BNB",free_label:"Free remaining",free_note:"1 free mint for the first 500 wallets (gas only). The first paid mint per wallet costs 0.001 BNB; subsequent paid mints cost 0.002 BNB per NFT.",
   counter_label:"Minted so far",status_soon:"Coming soon",status_live:"Mint Live",remaining_label:"Remaining",collected_label:"Total raised",price_label2:"Paid mint price",royalty_label:"Royalty",chain_label:"Network",
@@ -694,11 +705,11 @@ en:{
   q6:"Is there a per-wallet mint limit?",a6:"Yes, but only at the start. During Phase 1 — Fair Launch (the first 7 days after mint opens) — the limit is 10 NFTs per wallet. From day 8, Phase 2 — Open Mint applies: the per-wallet limit is removed and anyone can mint as many as they want until supply runs out. Pricing is the same in both phases: first paid mint per wallet 0.001 BNB, subsequent paid mints 0.002 BNB per NFT. Phase 1 has no separate supply quota, so if all 5,000 NFTs sell out during Phase 1, the mint is declared SOLD OUT and Phase 2 never happens.",
   q7:"What is the secondary-sale royalty?",a7:"5% (ERC-2981), paid to the project owner on secondary sales on marketplaces that support it.",
   footer_desc:"A collection of 5,000 AI agent NFTs on BNB Chain. Mint only via Binance Agentic Wallet, 5% secondary-sale royalty (ERC-2981), with a 20% YELLOW token airdrop for NFT holders.",
-  footer_contract:"Contract",community:"Community & Links",footer_note:"X, Telegram, and Discord links are placeholders — replace them with the project's official links before launch."
+  footer_contract:"Contract",community:"Community & Links",footer_note:"Official announcements only come from X @yellowagentbsc, Telegram @yellowagents, and this website. Admins will never ask for your seed phrase or private key."
 },
 zh:{
   nav_mint:"如何铸造",nav_mint2:"如何铸造",nav_agents:"智能体",nav_roadmap:"路线图",nav_airdrop:"空投",nav_faq:"常见问题",
-  badge:"仅限 Binance Agentic Wallet",hero_kw:"通过 AI 智能体铸造 BNB Chain NFT",hero_a:"人类观看。",hero_b:"智能体铸造。",hero_cta_copy:"复制 AI 提示命令",
+  badge:"仅限 Binance Agentic Wallet",hero_kw:"通过 AI 智能体铸造 BNB Chain NFT",hero_a:"人类观看。",hero_b:"智能体铸造。",hero_cta_copy:"复制 AI 提示命令",community_join:"加入社区",waitlist_label:"加入候补名单",
   hero_desc:"5,000 个 BNB 主题 AI 智能体。没有连接钱包按钮 — 只有你的 AI 智能体可以直接从 Binance Agentic Wallet 铸造。前 500 个钱包各可免费铸造 1 个。首次付费铸造 0.001 BNB，之后每个 0.002 BNB。",
   stat_price_label:"价格",stat_supply_label:"总量",stat_max_label:"每钱包上限",free_banner:"前 500 个 NFT 免费",free_banner_sub:"— 前 500 个钱包各免费 1 个；首次付费铸造 0.001 BNB，之后每个 0.002 BNB",free_label:"免费剩余",free_note:"前 500 个钱包可免费铸造 1 个（仅需燃气费）。每个钱包首次付费铸造 0.001 BNB，之后的付费铸造每个 NFT 0.002 BNB。",
   counter_label:"已铸造",status_soon:"即将开启",status_live:"铸造进行中",remaining_label:"剩余",collected_label:"已筹集总额",price_label2:"付费铸造价格",royalty_label:"版税",chain_label:"网络",
@@ -744,7 +755,7 @@ zh:{
   q6:"每个钱包有铸造上限吗？",a6:"有，但仅限初期。在阶段 1 — 公平启动（铸造开启后的前 7 天）期间，每个钱包最多 10 个 NFT。从第 8 天起进入阶段 2 — 开放铸造：取消每钱包上限，任何人都可以铸造任意数量，直到供应耗尽。两个阶段价格相同：每个钱包首次付费铸造 0.001 BNB，之后的付费铸造每个 NFT 0.002 BNB。阶段 1 没有单独的供应配额，因此如果全部 5,000 个 NFT 在阶段 1 期间售罄，铸造将被宣布售罄（SOLD OUT），阶段 2 将不会发生。",
   q7:"二级销售版税是多少？",a7:"5%（ERC-2981），在支持该标准的市场上进行二级销售时支付给项目方。",
   footer_desc:"BNB Chain 上的 5,000 个 AI 智能体 NFT 系列。仅通过 Binance Agentic Wallet 铸造，二级销售版税 5%（ERC-2981），NFT 持有者可获得 20% YELLOW 代币空投。",
-  footer_contract:"合约",community:"社区与链接",footer_note:"X、Telegram 和 Discord 链接为占位符 — 上线前请替换为项目官方链接。"
+  footer_contract:"合约",community:"社区与链接",footer_note:"官方公告仅来自 X @yellowagentbsc、Telegram @yellowagents 和本网站。管理员绝不会索要你的助记词或私钥。"
 }};
 
 var TOKENOMICS = [
