@@ -236,11 +236,20 @@ $('connect').onclick = async()=>{
     log('Connect OK: '+account);
   }catch(e){ log('ERROR connect: '+errText(e)); }
 };
+let deployArmed=false;
 $('deployAll').onclick = async()=>{
+  log('Tombol deploy diklik.');
   try{
     await ensureChain(); await refreshWallet();
     if(!account) throw new Error('Connect dulu');
-    if(!confirm('Deploy Yellow Agents ke BNB Chain MAINNET dari '+account+'?\n\nWallet ini menjadi owner. Kamu akan approve beberapa transaksi di MetaMask.')) return;
+    if(!deployArmed){
+      deployArmed=true;
+      $('deployAll').textContent='Klik sekali lagi untuk BENAR-BENAR deploy (owner: '+account+')';
+      log('Deploy Yellow Agents ke BNB Chain MAINNET dari '+account+'. Wallet ini menjadi owner. Klik tombol deploy sekali lagi untuk lanjut; kamu akan approve beberapa transaksi di MetaMask.');
+      setTimeout(()=>{ deployArmed=false; $('deployAll').textContent='2. Deploy semua + setBaseURI'; },60000);
+      return;
+    }
+    deployArmed=false;
     const est = await estimateAll(true);
     if(est && !est.enough) throw new Error('Saldo kurang. Estimasi total+buffer '+fmtBNB(est.bufferedWei)+', saldo '+fmtBNB(est.bal)+'. Deploy tidak dimulai.');
     $('deployAll').disabled=true;
