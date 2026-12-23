@@ -278,7 +278,13 @@ $('setStart').onclick = async()=>{
     const v=$('mintStart').value; if(!v) throw new Error('Pilih tanggal/jam dulu');
     const ts=Math.floor(new Date(v).getTime()/1000);
     if(ts <= Math.floor(Date.now()/1000)) throw new Error('Waktu harus di masa depan');
-    if(!confirm('Set mint start ke '+new Date(ts*1000).toLocaleString()+'?\n\nIni hanya bisa dilakukan SEKALI. Fase 1 berjalan 7 hari dari waktu itu.')) return;
+    if(!window.__startArmed || window.__startArmed!==ts){
+      window.__startArmed=ts;
+      log('Set mint start ke '+new Date(ts*1000).toLocaleString()+' — ini hanya bisa dilakukan SEKALI, Fase 1 berjalan 7 hari dari waktu itu. Klik tombol Set mint start sekali lagi untuk lanjut.');
+      setTimeout(()=>{ window.__startArmed=null; },60000);
+      return;
+    }
+    window.__startArmed=null;
     const data='0x7960c27f'+encUint(ts);
     const {hash}=await send({from:account,to:state.agents,data}, 'setMintStart', MEASURED_GAS.mintStart);
     state.mintStartSet=ts; state.txs=state.txs||{}; state.txs.mintStart=hash; save();
@@ -286,9 +292,18 @@ $('setStart').onclick = async()=>{
   }catch(e){ log('ERROR setMintStart: '+errText(e)); }
 };
 $('estimate').onclick = async()=>{ try{ await estimateAll(true); }catch(e){ log('ERROR estimasi: '+errText(e)); } };
+let fundArmed=false;
 $('fundAirdrop').onclick = async()=>{
+  log('Tombol transfer 200M diklik.');
   try{
-    if(!confirm('Transfer 200.000.000 YELLOW dari wallet owner ke kontrak YellowAirdrop?')) return;
+    if(!fundArmed){
+      fundArmed=true;
+      $('fundAirdrop').textContent='Klik sekali lagi untuk BENAR-BENAR transfer 200M YELLOW ke Airdrop';
+      log('Transfer 200.000.000 YELLOW dari wallet owner ke kontrak YellowAirdrop. Klik tombol transfer sekali lagi untuk lanjut.');
+      setTimeout(()=>{ fundArmed=false; $('fundAirdrop').textContent='Transfer 200M YELLOW ke Airdrop'; },60000);
+      return;
+    }
+    fundArmed=false;
     const data='0xa9059cbb'+encAddr(state.airdrop)+encUint(200000000n*10n**18n);
     const {hash}=await send({from:account,to:state.token,data},'Transfer 200M YELLOW',MEASURED_GAS.fund);
     state.airdropFunded=true; state.txs=state.txs||{}; state.txs.fund=hash; save();
