@@ -101,7 +101,27 @@ function render(){
   $('estimate').disabled = !account;
   if(state.mintStartSet) $('startInfo').textContent = 'Mint start sudah diset: ' + new Date(state.mintStartSet*1000).toLocaleString();
 }
-async function rpc(method, params=[]){ return await window.ethereum.request({method, params}); }
+let provider=null, providerName='';
+function errText(e){ if(!e) return 'error tidak dikenal'; const m=e.message||''; const c=(e.code!==undefined?' [kode '+e.code+']':''); if(m) return m+c; try{ return JSON.stringify(e)+c; }catch(_){ return String(e)+c; } }
+async function pickProvider(){
+  if(provider) return provider;
+  const found=[];
+  const onAnnounce=(ev)=>{ if(ev.detail&&ev.detail.provider) found.push(ev.detail); };
+  window.addEventListener('eip6963:announceProvider',onAnnounce);
+  window.dispatchEvent(new Event('eip6963:requestProvider'));
+  await new Promise(r=>setTimeout(r,400));
+  window.removeEventListener('eip6963:announceProvider',onAnnounce);
+  const mm=found.find(d=>d.info&&(d.info.rdns==='io.metamask'||/metamask/i.test(d.info.name||'')));
+  if(mm){ provider=mm.provider; providerName=mm.info.name||'MetaMask'; }
+  else if(window.ethereum){
+    const list=window.ethereum.providers||[window.ethereum];
+    provider=list.find(p=>p.isMetaMask)||window.ethereum;
+    providerName=provider.isMetaMask?'MetaMask':'wallet injected (bukan MetaMask?)';
+  }
+  if(provider) log('Wallet terdeteksi: '+providerName+(found.length>1?' ('+found.length+' wallet terpasang, dipilih '+providerName+')':''));
+  return provider;
+}
+async function rpc(method, params=[]){ const p=provider||await pickProvider(); if(!p) throw new Error('MetaMask tidak ditemukan'); return await p.request({method, params}); }
 function fmtBNB(wei){ return (Number(wei)/1e18).toFixed(6).replace(/0+$/,'').replace(/\.$/,'.0') + ' BNB'; }
 async function gasPriceWei(){ try{ return BigInt(await rpc('eth_gasPrice')); }catch(e){ return 50000000n; } }
 async function estimateGas(tx, fallback){
@@ -141,7 +161,7 @@ async function estimateAll(show=true){
   return {totalGas,totalWei,bufferedWei,bal,enough,gp};
 }
 async function refreshWallet(){
-  if(!window.ethereum){ log('MetaMask/injected wallet tidak ditemukan. Buka halaman ini di browser dengan MetaMask.'); return; }
+  if(!(provider||window.ethereum)){ log('MetaMask/injected wallet tidak ditemukan. Buka halaman ini di browser dengan MetaMask.'); return; }
   const accounts = await rpc('eth_accounts');
   account = accounts[0] || null;
   const chain = await rpc('eth_chainId');
@@ -157,7 +177,7 @@ async function refreshWallet(){
     }
   }
   render();
-  if(account && chain===CHAIN_ID) estimateAll(true).catch(e=>log('Estimasi gagal: '+(e.message||e)));
+  if(account && chain===CHAIN_ID) estimateAll(true).catch(e=>log('Estimasi gagal: '+errText(e)));
 }
 async function ensureChain(){
   const chain = await rpc('eth_chainId');
@@ -209,12 +229,12 @@ async function callOwner(addr){
 }
 $('connect').onclick = async()=>{
   try{
-    if(!window.ethereum) throw new Error('MetaMask tidak ditemukan');
+    await pickProvider(); if(!provider) throw new Error('MetaMask tidak ditemukan');
     await rpc('eth_requestAccounts');
     await ensureChain();
     await refreshWallet();
     log('Connect OK: '+account);
-  }catch(e){ log('ERROR connect: '+(e.message||e)); }
+  }catch(e){ log('ERROR connect: '+errText(e)); }
 };
 $('deployAll').onclick = async()=>{
   try{
@@ -241,7 +261,7 @@ $('deployAll').onclick = async()=>{
     log('YellowAgents MAX_SUPPLY(): '+BigInt(supply).toString());
     log('SELESAI. Kirim tiga alamat kontrak ke Muse. Jangan setMintStart dulu sebelum verifikasi.');
     alert('Deploy selesai. Kirim tiga alamat kontrak ke Muse untuk update website.');
-  }catch(e){ log('ERROR deploy: '+(e.message||e)); }
+  }catch(e){ log('ERROR deploy: '+errText(e)); }
   finally{ refreshWallet(); }
 };
 $('setStart').onclick = async()=>{
@@ -254,9 +274,9 @@ $('setStart').onclick = async()=>{
     const {hash}=await send({from:account,to:state.agents,data}, 'setMintStart', MEASURED_GAS.mintStart);
     state.mintStartSet=ts; state.txs=state.txs||{}; state.txs.mintStart=hash; save();
     log('setMintStart sukses: '+hash);
-  }catch(e){ log('ERROR setMintStart: '+(e.message||e)); }
+  }catch(e){ log('ERROR setMintStart: '+errText(e)); }
 };
-$('estimate').onclick = async()=>{ try{ await estimateAll(true); }catch(e){ log('ERROR estimasi: '+(e.message||e)); } };
+$('estimate').onclick = async()=>{ try{ await estimateAll(true); }catch(e){ log('ERROR estimasi: '+errText(e)); } };
 $('fundAirdrop').onclick = async()=>{
   try{
     if(!confirm('Transfer 200.000.000 YELLOW dari wallet owner ke kontrak YellowAirdrop?')) return;
@@ -264,7 +284,7 @@ $('fundAirdrop').onclick = async()=>{
     const {hash}=await send({from:account,to:state.token,data},'Transfer 200M YELLOW',MEASURED_GAS.fund);
     state.airdropFunded=true; state.txs=state.txs||{}; state.txs.fund=hash; save();
     log('Airdrop terdanai 200M YELLOW: '+hash);
-  }catch(e){ log('ERROR transfer airdrop: '+(e.message||e)); }
+  }catch(e){ log('ERROR transfer airdrop: '+errText(e)); }
   finally{ refreshWallet(); }
 };
 $('reset').onclick = ()=>{
@@ -272,9 +292,8 @@ $('reset').onclick = ()=>{
     state={}; localStorage.removeItem('yellowDeployV1'); render(); log('Data lokal direset.');
   }
 };
-if(window.ethereum){
-  window.ethereum.on?.('accountsChanged',refreshWallet);
-  window.ethereum.on?.('chainChanged',refreshWallet);
-}
-refreshWallet(); render();
+pickProvider().then(p=>{
+  if(p){ p.on?.('accountsChanged',refreshWallet); p.on?.('chainChanged',refreshWallet); }
+  refreshWallet(); render();
+});
 </script></body></html>
