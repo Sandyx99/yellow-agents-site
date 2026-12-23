@@ -347,6 +347,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
       <div class="row"><span class="lbl" data-i18n="counter_label">Sudah di-mint</span><span class="st" id="heroStatus">Segera dibuka</span></div>
       <div class="mini-track"><div class="mini-bar" id="heroBar"></div></div>
       <div class="row"><span class="nums"><span id="heroMinted">0</span> / 5.000</span><span class="lbl" id="heroPct">0%</span></div>
+      <div class="row" id="heroTimerRow" style="margin-top:8px"><span class="lbl" data-i18n="timer_label">Mint dibuka dalam</span><span class="nums" id="heroTimer">--:--:--</span></div>
     </div>
     <div class="cta-row">
       <button type="button" class="btn-gold" id="copyCmdHero"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="hero_cta_copy">Salin prompt untuk AI kamu</span></button>
@@ -379,6 +380,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
       </div>
       <span class="status-pill" id="mintStatus" data-i18n="status_soon">Segera dibuka</span>
     </div>
+    <div id="mintTimerRow" style="margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="color:var(--muted);font-weight:600;font-size:13px" data-i18n="timer_label">Mint dibuka dalam</span><b id="mintTimer" style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--yellow2)">--:--:--</b></div>
+    <p class="note" id="mintTimerNote" style="margin:4px 0 0">24 Dec 2026 · 20:00 WIB / 21:00 Beijing</p>
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="0" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
     <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600"><span id="progressPct">0%</span><span><span data-i18n="remaining_label">Sisa</span>: <span id="remainingCount">5.000</span> NFT</span></div>
     <div class="free-counter"><div class="free-counter-top"><span style="font-weight:700" data-i18n="free_label">Gratis tersisa</span><b><span id="freeRemaining">500</span> <span style="color:var(--muted);font-size:.68em;font-weight:600">/ 500</span></b></div><div class="free-progress" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="500" id="freeProgressWrap"><div class="free-progress-bar" id="freeProgressBar"></div></div><p class="note" style="margin:8px 0 0" data-i18n="free_note">1 mint gratis untuk 500 wallet pertama (hanya gas). Mint berbayar pertama per wallet 0.001 BNB, mint berbayar berikutnya 0.002 BNB per NFT.</p></div>
@@ -612,7 +615,7 @@ id:{
   badge:"Khusus Binance Agentic Wallet",hero_kw:"Mint NFT BNB Chain lewat AI Agent",hero_a:"Manusia lihat.",hero_b:"Agent yang mint.",hero_cta_copy:"Salin prompt untuk AI kamu",community_join:"Gabung komunitas",waitlist_label:"Daftar Waitlist",
   hero_desc:"5.000 agen AI bertema BNB. Tidak ada tombol connect wallet — cuma AI agent kamu yang bisa mint, langsung dari Binance Agentic Wallet. 500 wallet pertama mendapat 1 mint gratis. Mint berbayar pertama 0.001 BNB, berikutnya 0.002 BNB.",
   stat_price_label:"Harga",stat_supply_label:"Supply",stat_max_label:"Maks / wallet",free_banner:"500 NFT gratis pertama",free_banner_sub:"— 1 gratis untuk 500 wallet pertama; mint berbayar pertama 0.001 BNB, berikutnya 0.002 BNB",free_label:"Gratis tersisa",free_note:"1 mint gratis untuk 500 wallet pertama (hanya gas). Mint berbayar pertama per wallet 0.001 BNB, mint berbayar berikutnya 0.002 BNB per NFT.",
-  counter_label:"Sudah di-mint",status_soon:"Segera dibuka",status_live:"Mint Live",remaining_label:"Sisa",collected_label:"Total terkumpul",price_label2:"Harga mint berbayar",royalty_label:"Royalti",chain_label:"Jaringan",
+  counter_label:"Sudah di-mint",timer_label:"Mint dibuka dalam",status_soon:"Segera dibuka",status_live:"Mint Live",remaining_label:"Sisa",collected_label:"Total terkumpul",price_label2:"Harga mint berbayar",royalty_label:"Royalti",chain_label:"Jaringan",
   counter_note:"Counter ini hanya menampilkan angka asli dari kontrak di BNB Chain (totalMinted() dan freeClaimed()). Kontrak sudah ter-deploy; counter refresh otomatis tiap 30 detik.",
   recent_title:"Mint terbaru",recent_empty:"Belum ada mint — jadilah yang pertama.",
   mint_title:"Cara mint dalam 4 langkah",mint_sub:"Kamu cukup ngobrol dengan AI agent. Agent yang menyiapkan transaksi, kamu tinggal setuju.",
@@ -662,7 +665,7 @@ en:{
   badge:"Binance Agentic Wallet only",hero_kw:"Mint BNB Chain NFTs via AI Agent",hero_a:"Humans watch.",hero_b:"Agents mint.",hero_cta_copy:"Copy prompt for your AI",community_join:"Join the community",waitlist_label:"Join the Waitlist",
   hero_desc:"5,000 BNB-themed AI agents. No connect wallet button — only your AI agent can mint, directly from the Binance Agentic Wallet. The first 500 wallets each get 1 free mint. First paid mint 0.001 BNB, then 0.002 BNB.",
   stat_price_label:"Price",stat_supply_label:"Supply",stat_max_label:"Max / wallet",free_banner:"First 500 NFTs free",free_banner_sub:"— 1 free mint for the first 500 wallets; first paid mint 0.001 BNB, then 0.002 BNB",free_label:"Free remaining",free_note:"1 free mint for the first 500 wallets (gas only). The first paid mint per wallet costs 0.001 BNB; subsequent paid mints cost 0.002 BNB per NFT.",
-  counter_label:"Minted so far",status_soon:"Coming soon",status_live:"Mint Live",remaining_label:"Remaining",collected_label:"Total raised",price_label2:"Paid mint price",royalty_label:"Royalty",chain_label:"Network",
+  counter_label:"Minted so far",timer_label:"Mint opens in",status_soon:"Coming soon",status_live:"Mint Live",remaining_label:"Remaining",collected_label:"Total raised",price_label2:"Paid mint price",royalty_label:"Royalty",chain_label:"Network",
   counter_note:"This counter only shows real data from the contract on BNB Chain (totalMinted() and freeClaimed()). The contract is deployed; the counter refreshes automatically every 30 seconds.",
   recent_title:"Recent mints",recent_empty:"No mints yet — be the first.",
   mint_title:"Mint in 4 steps",mint_sub:"Just talk to your AI agent. The agent prepares the transaction, you approve it.",
@@ -712,7 +715,7 @@ zh:{
   badge:"仅限 Binance Agentic Wallet",hero_kw:"通过 AI 智能体铸造 BNB Chain NFT",hero_a:"人类观看。",hero_b:"智能体铸造。",hero_cta_copy:"复制 AI 提示命令",community_join:"加入社区",waitlist_label:"加入候补名单",
   hero_desc:"5,000 个 BNB 主题 AI 智能体。没有连接钱包按钮 — 只有你的 AI 智能体可以直接从 Binance Agentic Wallet 铸造。前 500 个钱包各可免费铸造 1 个。首次付费铸造 0.001 BNB，之后每个 0.002 BNB。",
   stat_price_label:"价格",stat_supply_label:"总量",stat_max_label:"每钱包上限",free_banner:"前 500 个 NFT 免费",free_banner_sub:"— 前 500 个钱包各免费 1 个；首次付费铸造 0.001 BNB，之后每个 0.002 BNB",free_label:"免费剩余",free_note:"前 500 个钱包可免费铸造 1 个（仅需燃气费）。每个钱包首次付费铸造 0.001 BNB，之后的付费铸造每个 NFT 0.002 BNB。",
-  counter_label:"已铸造",status_soon:"即将开启",status_live:"铸造进行中",remaining_label:"剩余",collected_label:"已筹集总额",price_label2:"付费铸造价格",royalty_label:"版税",chain_label:"网络",
+  counter_label:"已铸造",timer_label:"距离铸造开启",status_soon:"即将开启",status_live:"铸造进行中",remaining_label:"剩余",collected_label:"已筹集总额",price_label2:"付费铸造价格",royalty_label:"版税",chain_label:"网络",
   counter_note:"此计数器仅显示 BNB Chain 上合约的真实数据（totalMinted() 和 freeClaimed()）。合约已部署；计数器每 30 秒自动刷新。",
   recent_title:"最新铸造",recent_empty:"尚无铸造记录 — 成为第一个。",
   mint_title:"4 步完成铸造",mint_sub:"你只需和 AI 智能体对话。智能体准备交易，你确认即可。",
@@ -899,6 +902,9 @@ async function fetchTotalSupply(){
     var res2 = await fetch(BSC_RPC, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({jsonrpc:"2.0", id:4, method:"eth_call", params:[{to:CONTRACT_ADDRESS, data:"0x055ad42e"}, "latest"]})});
     var j2 = await res2.json();
     if(j2 && j2.result){ window.__mintPhase = parseInt(j2.result, 16); updateCounterDisplay(lastMinted); }
+    var res3 = await fetch(BSC_RPC, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({jsonrpc:"2.0", id:5, method:"eth_call", params:[{to:CONTRACT_ADDRESS, data:"0x255e4685"}, "latest"]})});
+    var j3 = await res3.json();
+    if(j3 && j3.result){ var ms = parseInt(j3.result, 16); if(ms > 0) window.__mintStartMs = ms * 1000; }
   }catch(e){ /* keep last known value, never fake */ }
 }
 async function fetchFreeRemaining(){
@@ -942,6 +948,25 @@ function bindPromptCopy(btnId, okId){
     copyText(t("cmd_text"), function(){ flashOk(okEl); }, function(){ flashFail(okEl); });
   });
 }
+
+// ===== COUNTDOWN to mint start (on-chain mintStart when set, else announced time) =====
+var MINT_TARGET_MS = Date.parse("2026-12-24T20:00:00+07:00");
+function pad2(n){ return (n<10?"0":"")+n; }
+function tickTimer(){
+  var target = (window.__mintStartMs && window.__mintStartMs > 0) ? window.__mintStartMs : MINT_TARGET_MS;
+  var diff = target - Date.now();
+  var live = window.__mintPhase > 0 || diff <= 0;
+  var txt;
+  if(live){ txt = t("status_live"); }
+  else{
+    var sec = Math.floor(diff/1000);
+    var d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60), ss = sec%60;
+    txt = (d>0 ? d+"d " : "") + pad2(h)+":"+pad2(m)+":"+pad2(ss);
+  }
+  var a=document.getElementById("heroTimer"); if(a) a.textContent=txt;
+  var b=document.getElementById("mintTimer"); if(b) b.textContent=txt;
+}
+setInterval(tickTimer, 1000);
 
 // Init
 renderTicker();
